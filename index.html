@@ -4,170 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vieja Mala · Carta</title>
-<meta name="description" content="Carta digital de Vieja Mala, bodegón en Gutiérrez, Maipú. Cocina de la buena.">
-<meta name="theme-color" content="#7B3A22">
+<meta name="description" content="Carta de Vieja Mala, bodegón en Gutiérrez, Maipú. Cocina de la buena.">
+<meta name="theme-color" content="#A3B09A">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 
 <div class="demo-pill" role="note">Propuesta de carta digital · vista previa</div>
 
-<header class="hero">
-  <div class="sign" aria-label="Vieja Mala, cocina de la buena">
-    <span class="sign-word">Vieja</span>
-    <span class="sign-word">Mala</span>
-    <span class="sign-script">Cocina de la buena</span>
+<header class="hero" id="top">
+  <div class="logo">
+    <button class="abuela" id="abuela" type="button" aria-label="Tocá a la vieja">
+      <img src="abuela.svg" alt="" width="200" height="210">
+    </button>
+    <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+
+    <h1 class="wordmark" aria-label="Vieja Mala, cocina de la buena">
+      <span class="vieja" aria-hidden="true">
+        <span style="--i:0">V</span><span style="--i:1">I</span><span style="--i:2">E</span><span style="--i:3">J</span><span style="--i:4">A</span>
+      </span>
+      <span class="mala" aria-hidden="true">MALA</span>
+      <span class="tagline" aria-hidden="true">Cocina de la buena</span>
+    </h1>
   </div>
-  <p class="hero-sub">Bodegón · Gutiérrez, Maipú</p>
+  <p class="hint" id="hint">tocá a la vieja</p>
   <p class="status" id="status" hidden></p>
 </header>
 
 <div class="mantel" aria-hidden="true"></div>
 
 <nav class="cats" id="cats" aria-label="Secciones de la carta">
-  <a href="#entradas">Entradas</a>
-  <a href="#principales">Principales</a>
-  <a href="#pastas">Pastas</a>
-  <a href="#postres">Postres</a>
-  <a href="#bebidas">Bebidas</a>
-  <a href="#info">La casa</a>
+  <div class="progress" id="progress"></div>
+  <div class="cats-track" id="catsTrack">
+    <span class="pill" id="pill" aria-hidden="true"></span>
+  </div>
 </nav>
 
-<main>
+<div class="search-wrap">
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+    <input id="q" type="search" placeholder="¿Qué se te antoja?" autocomplete="off" aria-label="Buscar en la carta">
+  </label>
+</div>
 
-  <section class="intro">
-    <p>Acá se cocina como cocinaba <strong>la abuela Dorotea</strong>: porciones de verdad, mantel a cuadros y vino con soda. Se viene a comer, a charlar y a dejar el plato limpio.</p>
-    <p class="dorotea">“Sentate, que ya te traigo algo.”</p>
-  </section>
-
-  <section id="entradas" class="cat">
-    <h2><span>Entradas</span></h2>
-    <ul class="items">
-      <li class="item">
-        <div class="row"><h3>Tortilla de papas</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Con queso, chimichurri y tomates cherry confitados.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Provoleta a la plancha</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Dorada por fuera, derretida por dentro. Para compartir… si te animás.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Empanadas de carne</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Las de siempre. Las que no fallan.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="principales" class="cat">
-    <h2><span>Principales</span></h2>
-    <ul class="items">
-      <li class="item casa">
-        <span class="stamp">De la casa</span>
-        <div class="row"><h3>Costeleta “¡Qué tupé!”</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Costeleta de las grandes. Pedirla y no terminarla… eso sí que es tener tupé.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Milanesa napolitana</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Con pesto de albahaca. Clásica, pero con un guiño.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Entraña a la plancha</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Jugosa, a punto, sin vueltas.</p>
-      </li>
-    </ul>
-    <p class="dorotea">“¿Ensalada? Bueno, pero comé la carne primero.”</p>
-  </section>
-
-  <section id="pastas" class="cat">
-    <h2><span>Pastas</span></h2>
-    <ul class="items">
-      <li class="item casa">
-        <span class="stamp">De la casa</span>
-        <div class="row"><h3>Tallarines del berrinche</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Para cuando venís con mala cara y lo único que te arregla es un plato de tallarines.</p>
-      </li>
-      <li class="item casa">
-        <span class="stamp">De la casa</span>
-        <div class="row"><h3>Canelones “Limpiame el plato”</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Al horno, como los domingos. Acá el plato vuelve limpio o no vuelve.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="postres" class="cat">
-    <h2><span>Postres</span></h2>
-    <ul class="items">
-      <li class="item">
-        <div class="row"><h3>Flan con dulce de leche</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Casero. Del que tiembla.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Panqueque a la chapa</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Con azúcar quemada y helado.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Vigilante</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Quesos con dulce de membrillo, de batata y de alcayota.</p>
-      </li>
-    </ul>
-    <p class="dorotea">“¿Cómo que no hay lugar para el postre?”</p>
-  </section>
-
-  <section id="bebidas" class="cat">
-    <h2><span>Bebidas</span></h2>
-    <ul class="items">
-      <li class="item">
-        <div class="row"><h3>Vino con soda</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Como manda la tradición del bodegón.</p>
-      </li>
-      <li class="item">
-        <div class="row"><h3>Vinos, cervezas y sin alcohol</h3><span class="dots"></span><span class="price">Consultar</span></div>
-        <p>Preguntale a tu mozo qué hay hoy.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="info" class="cat info">
-    <h2><span>La casa</span></h2>
-
-    <div class="card">
-      <h3>Horarios</h3>
-      <ul class="hours" id="hours">
-        <li data-d="3"><span>Miércoles</span><span>20:00 – 00:30</span></li>
-        <li data-d="4"><span>Jueves</span><span>20:00 – 00:30</span></li>
-        <li data-d="5"><span>Viernes</span><span>20:00 – 01:30</span></li>
-        <li data-d="6"><span>Sábado</span><span>20:00 – 01:30</span></li>
-        <li data-d="0"><span>Domingo</span><span>12:30 – 15:30</span></li>
-        <li data-d="1" class="closed"><span>Lunes</span><span>Cerrado</span></li>
-        <li data-d="2" class="closed"><span>Martes</span><span>Cerrado</span></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h3>Dónde estamos</h3>
-      <p>Hipólito Yrigoyen 210<br>Gutiérrez, Maipú, Mendoza</p>
-      <div class="actions">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Vieja%20Mala&query_place_id=ChIJpXh0fwANfpYRIQKoB-c6ZLc" target="_blank" rel="noopener">Cómo llegar</a>
-        <a class="btn ghost" href="https://www.instagram.com/viejamalamza/" target="_blank" rel="noopener">@viejamalamza</a>
-      </div>
-    </div>
-  </section>
-
+<main id="carta">
+  <noscript><p class="noscript">Para ver la carta activá JavaScript, o mirala en <a href="https://menu.fu.do/viejamala/qr-menu">menu.fu.do/viejamala</a>.</p></noscript>
 </main>
+
+<p class="empty" id="empty" hidden>
+  <img src="abuela.svg" alt="" width="70" height="74">
+  <span>La vieja buscó por toda la cocina y no encontró eso. Probá con otra cosa.</span>
+</p>
+
+<section class="casa-info" id="info" aria-labelledby="info-t">
+  <h2 id="info-t" class="sec-title"><span>La casa</span></h2>
+
+  <div class="card">
+    <h3>Horarios</h3>
+    <ul class="hours" id="hours">
+      <li data-d="3"><span>Miércoles</span><span>desde las 20</span></li>
+      <li data-d="4"><span>Jueves</span><span>desde las 20</span></li>
+      <li data-d="5"><span>Viernes</span><span>desde las 20</span></li>
+      <li data-d="6"><span>Sábado</span><span>desde las 20</span></li>
+      <li data-d="0"><span>Domingo</span><span>al mediodía</span></li>
+      <li data-d="1" class="closed"><span>Lunes</span><span>cerrado</span></li>
+      <li data-d="2" class="closed"><span>Martes</span><span>cerrado</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Dónde y cómo</h3>
+    <p>Hipólito Yrigoyen 210, Gutiérrez, Maipú</p>
+    <div class="actions">
+      <a class="btn wa" href="https://api.whatsapp.com/send?phone=5492615868632" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="tel:+5492615868632">Llamar</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Vieja%20Mala&query_place_id=ChIJpXh0fwANfpYRIQKoB-c6ZLc" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn ghost" href="https://www.instagram.com/viejamalamza/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
 
 <div class="mantel" aria-hidden="true"></div>
 
 <footer class="foot">
+  <svg class="vapor" viewBox="0 0 120 60" aria-hidden="true">
+    <path d="M30 58 C20 46 40 38 30 24 C22 14 34 8 30 2"/>
+    <path d="M60 58 C50 46 70 38 60 24 C52 14 64 8 60 2"/>
+    <path d="M90 58 C80 46 100 38 90 24 C82 14 94 8 90 2"/>
+  </svg>
   <span class="foot-script">Comé, que se enfría.</span>
   <small>Vieja Mala · Cocina de la buena</small>
-  <small class="demo-note">Vista previa de carta digital. Precios y platos a confirmar con la casa.</small>
+  <small class="demo-note">Vista previa de carta digital. Precios de la carta vigente al 15/12/2026.</small>
 </footer>
 
+<button class="arriba" id="arriba" type="button" aria-label="Volver arriba">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg>
+</button>
+
+<script src="menu.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

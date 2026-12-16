@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" role="img" aria-label="La Vieja Mala">
+  <style>
+    .ojos{transform-box:fill-box;transform-origin:center;animation:parpadeo 4.2s infinite}
+    .ceja-der{transform-box:fill-box;transform-origin:left center;animation:picara 6s infinite}
+    .cuchara{transform-origin:170px 156px;animation:cucharazo 1.8s ease-in-out infinite alternate}
+    .boca{transform-box:fill-box;transform-origin:center;animation:mueca 6s infinite}
+    .rulos{transform-box:fill-box;transform-origin:center bottom;animation:rulos 3s ease-in-out infinite}
+    @keyframes parpadeo{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+    @keyframes picara{0%,60%,100%{transform:translateY(0) rotate(0)}66%,80%{transform:translateY(-5px) rotate(-8deg)}}
+    @keyframes cucharazo{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+    @keyframes mueca{0%,60%,100%{transform:scaleX(1)}66%,80%{transform:scaleX(1.12) translateY(-1px)}}
+    @keyframes rulos{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.985)}}
+    @media (prefers-reduced-motion:reduce){.ojos,.ceja-der,.cuchara,.boca,.rulos{animation:none}}
+  </style>
+
+  <!-- tapado marrón -->
+  <path d="M24 210 C24 170 56 150 100 150 C144 150 176 170 176 210 Z" fill="#6B3E26" stroke="#2A1A22" stroke-width="3"/>
+  <path d="M70 170 q-6 20 -4 40 M130 170 q6 20 4 40" stroke="#4E2B1A" stroke-width="3" fill="none"/>
+
+  <!-- bufanda rosa -->
+  <path d="M58 150 C70 166 130 166 142 150 L148 168 C128 186 72 186 52 168 Z" fill="#E2457A" stroke="#2A1A22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 162 l8 -6 8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8 8 -6" stroke="#FFD1DF" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M118 176 L132 210 L108 210 L104 180 Z" fill="#E2457A" stroke="#2A1A22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M110 188 l8 4 M112 198 l10 4" stroke="#FFD1DF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- pelo enrulado (atrás) -->
+  <g class="rulos" fill="#BDB7B0" stroke="#2A1A22" stroke-width="3">
+    <circle cx="50" cy="92" r="20"/><circle cx="150" cy="92" r="20"/>
+    <circle cx="44" cy="120" r="17"/><circle cx="156" cy="120" r="17"/>
+    <circle cx="58" cy="62" r="20"/><circle cx="142" cy="62" r="20"/>
+    <circle cx="80" cy="42" r="21"/><circle cx="120" cy="42" r="21"/>
+    <circle cx="100" cy="34" r="22"/>
+  </g>
+
+  <!-- cara -->
+  <ellipse cx="100" cy="106" rx="48" ry="54" fill="#E9B894" stroke="#2A1A22" stroke-width="3"/>
+
+  <!-- flequillo de rulos -->
+  <g fill="#D3CEC7" stroke="#2A1A22" stroke-width="3">
+    <circle cx="68" cy="66" r="14"/><circle cx="88" cy="58" r="15"/>
+    <circle cx="110" cy="58" r="15"/><circle cx="131" cy="66" r="14"/>
+  </g>
+  <path d="M84 56 q4 -4 8 0 M106 56 q4 -4 8 0 M64 64 q4 -4 8 0 M127 64 q4 -4 8 0" stroke="#8F8880" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- cachetes y arrugas -->
+  <circle cx="68" cy="128" r="9" fill="#D9776A" opacity=".5"/>
+  <circle cx="132" cy="128" r="9" fill="#D9776A" opacity=".5"/>
+  <path d="M84 148 q16 6 32 0" stroke="#2A1A22" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>
+  <path d="M74 120 q-4 8 0 14 M126 120 q4 8 0 14" stroke="#2A1A22" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>
+
+  <!-- cejas de mala -->
+  <path d="M62 82 L92 92" stroke="#6E6760" stroke-width="6" stroke-linecap="round"/>
+  <path class="ceja-der" d="M108 92 L138 82" stroke="#6E6760" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- ojos -->
+  <g class="ojos" fill="#2A1A22">
+    <ellipse cx="80" cy="106" rx="4.5" ry="5.5"/>
+    <ellipse cx="120" cy="106" rx="4.5" ry="5.5"/>
+  </g>
+
+  <!-- anteojos grandes -->
+  <g stroke="#3B2318" stroke-width="5" fill="#FFFFFF" fill-opacity=".18" stroke-linejoin="round">
+    <rect x="59" y="92" width="38" height="28" rx="11"/>
+    <rect x="103" y="92" width="38" height="28" rx="11"/>
+  </g>
+  <path d="M97 102 q3 -4 6 0" stroke="#3B2318" stroke-width="4" fill="none"/>
+  <path d="M66 98 q5 -3 11 -3 M110 98 q5 -3 11 -3" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"/>
+
+  <!-- nariz -->
+  <path d="M101 116 q-8 12 2 15" fill="none" stroke="#2A1A22" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- boca fruncida y pícara -->
+  <path class="boca" d="M84 140 q8 -5 16 -1 q8 -5 16 2 q-8 8 -16 4 q-8 4 -16 -5 Z" fill="#C94F6D" stroke="#2A1A22" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="128" cy="138" r="2.2" fill="#5A2816"/>
+
+  <!-- aros -->
+  <circle cx="53" cy="132" r="5" fill="#F2C230" stroke="#2A1A22" stroke-width="2.5"/>
+  <circle cx="147" cy="132" r="5" fill="#F2C230" stroke="#2A1A22" stroke-width="2.5"/>
+
+  <!-- cuchara de madera -->
+  <g class="cuchara">
+    <rect x="166" y="80" width="8" height="78" rx="4" fill="#B57A45" stroke="#2A1A22" stroke-width="3"/>
+    <ellipse cx="170" cy="68" rx="15" ry="20" fill="#C98E55" stroke="#2A1A22" stroke-width="3"/>
+    <path d="M164 60 q5 -6 10 -2" stroke="#E7B985" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="170" cy="156" r="13" fill="#E9B894" stroke="#2A1A22" stroke-width="3"/>
+  </g>
+</svg>

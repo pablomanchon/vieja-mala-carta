@@ -8,39 +8,59 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Kaushan+Script&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
   @page{size:A6;margin:0}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#A3B09A;font-family:"Source Serif 4",serif;display:grid;place-items:center;min-height:100vh;padding:24px}
   .card{
     width:105mm;height:148mm;background:#FBF8F1;position:relative;overflow:hidden;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
     box-shadow:0 12px 30px rgba(0,0,0,.25);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   .card::before,.card::after{
-    content:"";position:absolute;left:0;right:0;height:9mm;
+    content:"";position:absolute;left:0;right:0;height:8mm;
     background:
-      linear-gradient(90deg, rgba(30,107,58,.55) 50%, transparent 0) 0 0/9mm 9mm,
-      linear-gradient(rgba(30,107,58,.55) 50%, transparent 0) 0 0/9mm 9mm, #FBF8F1;
+      linear-gradient(90deg, rgba(30,107,58,.6) 50%, transparent 0) 0 0/8mm 8mm,
+      linear-gradient(rgba(30,107,58,.6) 50%, transparent 0) 0 0/8mm 8mm, #FBF8F1;
   }
   .card::before{top:0}.card::after{bottom:0}
-  .sign{background:#7B3A22;padding:12px 18px 9px;display:flex;flex-direction:column;align-items:center}
-  .w{font-family:"Bebas Neue",sans-serif;color:#FBF6EC;font-size:44px;line-height:.86;letter-spacing:.06em}
-  .s{font-family:"Yellowtail",cursive;color:#F2E6D3;font-size:15px;margin-top:5px}
-  .qr{width:52mm;height:52mm;padding:3mm;background:#fff;border-radius:3px;box-shadow:0 0 0 1.5px #7B3A22}
+  .logo{display:flex;align-items:center;gap:2px;margin-top:4mm}
+  .logo img{width:27mm;height:auto}
+  .wm{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+  .vieja{display:flex;gap:2px}
+  .vieja span{font-family:"Alfa Slab One",serif;font-size:19px;width:1.05em;height:1.15em;display:grid;place-items:center;
+    color:#2A1A22;border:2px solid #2A1A22;border-radius:4px;box-shadow:2px 2px 0 #2A1A22}
+  .vieja span:nth-child(1){background:#E2457A;color:#fff;transform:rotate(-4deg)}
+  .vieja span:nth-child(2){background:#F2C230;transform:rotate(3deg)}
+  .vieja span:nth-child(3){background:#2FA59A;color:#fff;transform:rotate(-2deg)}
+  .vieja span:nth-child(4){background:#F26B4F;color:#fff;transform:rotate(4deg)}
+  .vieja span:nth-child(5){background:#fff;transform:rotate(-3deg)}
+  .mala{font-family:"Anton",sans-serif;font-size:42px;color:#E2457A;margin-top:3px;
+    -webkit-text-stroke:2px #2A1A22;paint-order:stroke fill;text-shadow:2px 2px 0 #2A1A22,4px 4px 0 #F2C230}
+  .tag{font-family:"Kaushan Script",cursive;font-size:13px;color:#2A1A22}
+  .qr{width:48mm;height:48mm;padding:3mm;background:#fff;border-radius:4px;border:2px solid #2A1A22;box-shadow:3px 3px 0 #2A1A22}
   .qr img{width:100%;height:100%;display:block}
-  .cta{font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.1em;color:#1C1C1A}
-  .d{font-family:"Yellowtail",cursive;color:#7B3A22;font-size:19px;margin-top:-6px}
+  .cta{font-family:"Bebas Neue",sans-serif;font-size:21px;letter-spacing:.1em;color:#2A1A22;margin-top:2px}
+  .d{font-family:"Kaushan Script",cursive;color:#B72A5C;font-size:16px;margin-top:-6px}
   .tip{margin-top:16px;color:#1C1C1A;font-size:14px;text-align:center}
   .tip a{color:#1E6B3A}
+  @media screen and (max-width:470px){body{padding:8px}.card{zoom:.88}}
   @media print{body{background:none;padding:0;display:block}.card{box-shadow:none}.tip{display:none}}
 </style>
 </head>
 <body>
   <div>
     <div class="card">
-      <div class="sign"><span class="w">Vieja</span><span class="w">Mala</span><span class="s">Cocina de la buena</span></div>
+      <div class="logo">
+        <img src="abuela.svg" alt="">
+        <div class="wm" aria-label="Vieja Mala, cocina de la buena">
+          <span class="vieja" aria-hidden="true"><span>V</span><span>I</span><span>E</span><span>J</span><span>A</span></span>
+          <span class="mala" aria-hidden="true">MALA</span>
+          <span class="tag" aria-hidden="true">Cocina de la buena</span>
+        </div>
+      </div>
       <div class="qr"><img src="qr.svg" alt="Código QR de la carta"></div>
       <div class="cta">Escaneá y mirá la carta</div>
       <div class="d">“Elegí rápido, que se enfría.”</div>
