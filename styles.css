@@ -1,0 +1,192 @@
+:root{
+  --oxido:#7B3A22;      /* panel del cartel */
+  --oxido-osc:#5A2816;
+  --salvia:#A3B09A;     /* paredes */
+  --salvia-osc:#5F6E58;
+  --mantel:#1E6B3A;     /* cuadrillé verde */
+  --papel:#F4EEE2;      /* mantel blanco / papel */
+  --hierro:#1C1C1A;     /* estructura metálica */
+  --vitral:#E1B53A;     /* vitral amarillo */
+  --rojo:#C8261E;       /* logo de la remera */
+  --tinta:#2A2420;
+  --gris:#6B625A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  font-family:"Source Serif 4",Georgia,serif;
+  color:var(--tinta);
+  background:var(--papel);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* píldora demo */
+.demo-pill{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:30;
+  background:var(--hierro);color:var(--papel);
+  font:600 11px/1 "Source Serif 4",serif;letter-spacing:.04em;
+  padding:8px 14px;border-radius:999px;opacity:.88;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;
+}
+
+/* hero: pared salvia + cartel óxido */
+.hero{
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(255,240,200,.35), transparent 60%),
+    var(--salvia);
+  padding:48px 20px 36px;
+  text-align:center;
+}
+.sign{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.07), rgba(0,0,0,.18)),
+    var(--oxido);
+  padding:30px 34px 22px;
+  box-shadow:0 14px 30px rgba(40,20,10,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+  border-radius:2px;
+}
+.sign-word{
+  font-family:"Bebas Neue",Impact,sans-serif;
+  color:#FBF6EC;
+  font-size:clamp(64px,22vw,104px);
+  line-height:.86;letter-spacing:.06em;
+}
+.sign-script{
+  font-family:"Yellowtail",cursive;
+  color:#F2E6D3;
+  font-size:clamp(20px,6vw,28px);
+  margin-top:10px;
+}
+.hero-sub{
+  margin-top:20px;
+  font-family:"Bebas Neue",sans-serif;
+  letter-spacing:.18em;font-size:18px;color:var(--hierro);
+}
+.status{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:10px;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.55);font-size:14px;font-weight:600;
+}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gris)}
+.status.open::before{background:var(--mantel);box-shadow:0 0 0 3px rgba(30,107,58,.2)}
+.status.shut::before{background:var(--rojo)}
+
+/* franja de mantel a cuadros */
+.mantel{
+  height:28px;
+  background:
+    linear-gradient(90deg, rgba(30,107,58,.55) 50%, transparent 0) 0 0/28px 28px,
+    linear-gradient(rgba(30,107,58,.55) 50%, transparent 0) 0 0/28px 28px,
+    #FBF8F1;
+}
+
+/* nav de categorías */
+.cats{
+  position:sticky;top:0;z-index:20;
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding:10px 14px;
+  background:var(--hierro);
+}
+.cats::-webkit-scrollbar{display:none}
+.cats a{
+  flex:0 0 auto;
+  font-family:"Bebas Neue",sans-serif;font-size:19px;letter-spacing:.08em;
+  color:#E9E2D3;text-decoration:none;
+  padding:6px 14px 4px;border-radius:999px;
+  transition:background .2s,color .2s;
+}
+.cats a.on{background:var(--vitral);color:var(--hierro)}
+
+main{max-width:640px;margin:0 auto;padding:8px 20px 40px}
+
+.intro{padding:28px 0 8px;text-align:center}
+.intro p{font-size:17px}
+.dorotea{
+  font-family:"Yellowtail",cursive;
+  color:var(--oxido);
+  font-size:24px;line-height:1.25;
+  text-align:center;margin:18px 0 4px;
+}
+
+/* secciones */
+.cat{padding-top:30px}
+.cat h2{
+  display:flex;align-items:center;gap:14px;
+  font-family:"Bebas Neue",sans-serif;font-weight:400;
+  font-size:38px;letter-spacing:.06em;color:var(--oxido);
+  margin-bottom:10px;
+}
+.cat h2::before,.cat h2::after{
+  content:"";flex:1;height:2px;
+  background:repeating-linear-gradient(90deg,var(--mantel) 0 8px,transparent 8px 14px);
+}
+.items{list-style:none}
+.item{
+  position:relative;
+  padding:16px 0;
+  border-bottom:1px solid rgba(42,36,32,.12);
+}
+.item:last-child{border-bottom:0}
+.row{display:flex;align-items:baseline;gap:8px}
+.item h3{
+  font-size:19px;font-weight:600;line-height:1.25;
+  max-width:72%;
+}
+.dots{flex:1;border-bottom:2px dotted rgba(42,36,32,.3);transform:translateY(-4px);min-width:16px}
+.price{
+  font-family:"Bebas Neue",sans-serif;font-size:18px;letter-spacing:.06em;
+  color:var(--gris);white-space:nowrap;
+}
+.item p{color:var(--gris);font-size:15.5px;margin-top:4px;max-width:92%}
+
+/* platos de la casa */
+.item.casa{
+  background:#FFFDF8;
+  margin:10px -12px;padding:22px 12px 16px;
+  border:0;border-radius:4px;
+  box-shadow:0 0 0 1px rgba(123,58,34,.18), 0 6px 16px rgba(60,30,15,.07);
+}
+.stamp{
+  position:absolute;top:-9px;left:12px;
+  font-family:"Bebas Neue",sans-serif;font-size:14px;letter-spacing:.14em;
+  background:var(--oxido);color:#FBF6EC;
+  padding:3px 9px 1px;border-radius:2px;
+  transform:rotate(-2deg);
+}
+.item.casa h3{color:var(--oxido)}
+
+/* info */
+.info .card{
+  background:#FFFDF8;border-radius:6px;padding:18px 18px 20px;margin-top:14px;
+  box-shadow:0 0 0 1px rgba(42,36,32,.1);
+}
+.info h3{
+  font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;letter-spacing:.08em;
+  color:var(--mantel);margin-bottom:8px;
+}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:6px 8px;border-radius:4px;font-size:16px}
+.hours li.closed{color:var(--gris)}
+.hours li.today{background:rgba(225,181,58,.28);font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  font-family:"Bebas Neue",sans-serif;font-size:19px;letter-spacing:.08em;
+  text-decoration:none;color:#FBF6EC;background:var(--mantel);
+  padding:10px 18px 8px;border-radius:999px;
+}
+.btn.ghost{background:transparent;color:var(--mantel);box-shadow:inset 0 0 0 2px var(--mantel)}
+
+/* pie */
+.foot{
+  background:var(--oxido);color:#F2E6D3;text-align:center;
+  padding:30px 20px calc(70px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:6px;
+}
+.foot-script{font-family:"Yellowtail",cursive;font-size:30px;color:#FBF6EC}
+.foot small{font-size:13px;opacity:.85}
+.demo-note{opacity:.65!important}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
