@@ -28,16 +28,6 @@ body{
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [hidden]{display:none!important}
 
-/* ---------- píldora demo ---------- */
-.demo-pill{
-  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
-  transform:translateX(-50%);z-index:40;
-  background:var(--tinta);color:var(--papel);
-  font:600 11px/1 "Source Serif 4",serif;letter-spacing:.04em;
-  padding:8px 14px;border-radius:999px;opacity:.9;white-space:nowrap;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-}
-
 /* ---------- hero / logo ---------- */
 .hero{
   position:relative;overflow:hidden;text-align:center;
@@ -300,7 +290,7 @@ mark{background:rgba(242,194,48,.55);color:inherit;border-radius:3px;padding:0 1
 /* ---------- pie con vapor ---------- */
 .foot{
   background:var(--tinta);color:#F2E6D3;text-align:center;
-  padding:18px 20px calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:18px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:6px;
 }
 .vapor{width:90px;height:46px;overflow:visible}
 .vapor path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:4;stroke-linecap:round;stroke-dasharray:60 80;animation:vapor 3s linear infinite}
@@ -309,11 +299,11 @@ mark{background:rgba(242,194,48,.55);color:inherit;border-radius:3px;padding:0 1
 @keyframes vapor{from{stroke-dashoffset:140;opacity:0}30%{opacity:1}to{stroke-dashoffset:0;opacity:0}}
 .foot-script{font-family:"Kaushan Script",cursive;font-size:30px;color:var(--amarillo)}
 .foot small{font-size:13px;opacity:.85}
-.demo-note{opacity:.6!important}
+.foot-note{opacity:.6!important}
 
 /* ---------- volver arriba ---------- */
 .arriba{
-  position:fixed;right:16px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:35;
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;
   width:46px;height:46px;border-radius:50%;background:var(--rosa);border:2px solid var(--tinta);
   box-shadow:3px 3px 0 var(--tinta);display:grid;place-items:center;
   transform:scale(0);transition:transform .35s var(--ease-rebote);
