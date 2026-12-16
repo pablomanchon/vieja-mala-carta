@@ -51,7 +51,7 @@
     if (reduce || !target) return;
     const t0 = performance.now(), dur = 650;
     const tick = (t) => {
-      const k = Math.min(1, (t - t0) / dur);
+      const k = Math.min(1, Math.max(0, (t - t0) / dur));
       const v = Math.round((target * (1 - Math.pow(1 - k, 3))) / 100) * 100;
       el.textContent = fmt(k < 1 ? v : target);
       if (k < 1) requestAnimationFrame(tick);
