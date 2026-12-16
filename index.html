@@ -103,6 +103,38 @@
   <small class="demo-note">Vista previa de carta digital. Precios de la carta vigente al 15/12/2026.</small>
 </footer>
 
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" id="grab" aria-hidden="true"><span></span></div>
+  <button class="sheet-x" id="sheetX" type="button" aria-label="Cerrar detalle">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+  </button>
+  <div class="sheet-body" id="sheetBody">
+    <div class="sheet-top">
+      <span class="sheet-cat" id="sheetCat"></span>
+      <span class="stamp sheet-stamp" id="sheetStamp" hidden>De la casa</span>
+    </div>
+    <h2 class="sheet-title" id="sheetTitle"></h2>
+    <p class="sheet-alias" id="sheetAlias" hidden></p>
+    <div class="sheet-mantel" aria-hidden="true"></div>
+    <p class="sheet-desc" id="sheetDesc" hidden></p>
+    <div class="sheet-guar" id="sheetGuar" hidden><b>Guarnición a elección</b><span></span></div>
+    <div class="sheet-price">
+      <span class="big" id="sheetPrice"></span>
+      <small id="sheetNeto"></small>
+    </div>
+    <div class="sheet-dice">
+      <span class="cara"><img src="abuela.svg" alt=""></span>
+      <q id="sheetDice"></q>
+    </div>
+  </div>
+  <div class="sheet-nav">
+    <button type="button" id="sheetPrev" aria-label="Plato anterior">‹ Anterior</button>
+    <span id="sheetPos"></span>
+    <button type="button" id="sheetNext" aria-label="Plato siguiente">Siguiente ›</button>
+  </div>
+</div>
+
 <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg>
 </button>

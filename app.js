@@ -10,22 +10,30 @@
   const track = $("#catsTrack");
   let html = "";
 
-  const itemHTML = (it, i) => `
-    <li class="item${it.casa ? " casa" : ""}" style="--d:${i % 6}" data-q="${esc(norm(it.n + " " + (it.alias || "") + " " + (it.d || "")))}">
+  // lista plana para el modal (anterior / siguiente)
+  const TODOS = [];
+  let catActual = null, subActual = null;
+  const itemHTML = (it, i) => {
+    const idx = TODOS.push({ ...it, cat: catActual, sub: subActual }) - 1;
+    return `
+    <li class="item${it.casa ? " casa" : ""}" style="--d:${i % 6}" data-q="${esc(norm(it.n + " " + (it.alias || "") + " " + (it.d || "") + " " + (it.g || "")))}">
       ${it.casa ? '<span class="stamp">De la casa</span>' : ""}
-      <div class="row">
-        <h3><span class="nom">${esc(it.n)}</span>${it.alias ? `<span class="alias">${esc(it.alias)}</span>` : ""}</h3>
+      <button class="row" type="button" data-i="${idx}" aria-haspopup="dialog">
+        <span class="tit"><span class="nom">${esc(it.n)}</span>${it.alias ? `<span class="alias">${esc(it.alias)}</span>` : ""}</span>
         <span class="dots"></span>
         <span class="price" data-p="${it.p}">${fmt(it.p)}</span>
-      </div>
-      ${it.d ? `<p>${esc(it.d)}</p>` : ""}
+        <span class="mas" aria-hidden="true">+</span>
+      </button>
     </li>`;
+  };
 
   window.CARTA.forEach((cat) => {
+    catActual = cat; subActual = null;
     track.insertAdjacentHTML("beforeend", `<a href="#${cat.id}">${esc(cat.nombre.replace(/ de la vieja/i, ""))}</a>`);
     html += `<section class="cat" id="${cat.id}"><h2 class="sec-title"><span>${esc(cat.nombre)}</span></h2>`;
     if (cat.items) html += `<ul class="items">${cat.items.map(itemHTML).join("")}</ul>`;
     (cat.sub || []).forEach((s) => {
+      subActual = s.nombre;
       const list = `<ul class="items">${s.items.map(itemHTML).join("")}</ul>`;
       html += s.plegable
         ? `<details class="pleg"><summary><span>${esc(s.nombre)}<small>${s.items.length} etiquetas</small></span><i aria-hidden="true"></i></summary>${list}</details>`
@@ -158,6 +166,135 @@
     try { navigator.vibrate && navigator.vibrate(18); } catch (e) {}
     clearTimeout(timer);
     timer = setTimeout(() => bubble.classList.remove("on"), 2600);
+  });
+
+  // ---------- detalle de cada plato en un modal ----------
+  const DICE = {
+    picotear: "Para picar mientras esperás… pero no te llenes, ¿eh?",
+    lomitos: "Agarralo con las dos manos, que se desarma.",
+    milas: "La milanesa se come con la mano, no me importa lo que digan.",
+    carnes: "Pedilo jugoso, no me hagas renegar.",
+    pastas: "Acá el plato vuelve limpio o no vuelve.",
+    pizzas: "La pizza fría al otro día también es desayuno.",
+    papas: "Las papas se comparten. Bueno… a veces.",
+    nietos: "A los nietos se los malcría. Es la ley.",
+    postres: "¿Cómo que no hay lugar para el postre?",
+    bebidas: "Tomá agua también, que mañana trabajás.",
+    vinos: "Un vinito no le hace mal a nadie. Dos, tampoco.",
+  };
+  const fmt2 = (n) => "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sheet = $("#sheet"), bg = $("#sheetBg"), body = $("#sheetBody");
+  const S = {
+    cat: $("#sheetCat"), stamp: $("#sheetStamp"), title: $("#sheetTitle"), alias: $("#sheetAlias"),
+    desc: $("#sheetDesc"), guar: $("#sheetGuar"), price: $("#sheetPrice"), neto: $("#sheetNeto"),
+    dice: $("#sheetDice"), prev: $("#sheetPrev"), next: $("#sheetNext"), pos: $("#sheetPos"),
+  };
+  let actual = -1, origen = null, abierto = false;
+  const restart = (el) => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; };
+  const visibles = () => TODOS.map((_, i) => i).filter((i) => {
+    const b = main.querySelector(`.row[data-i="${i}"]`);
+    return b && !b.closest(".item").classList.contains("oculto");
+  });
+
+  const pintar = (i, dir) => {
+    const it = TODOS[i];
+    actual = i;
+    S.cat.textContent = it.sub ? `${it.cat.nombre} · ${it.sub}` : it.cat.nombre;
+    S.stamp.hidden = !it.casa;
+    S.title.textContent = it.n;
+    S.alias.hidden = !it.alias; S.alias.textContent = it.alias || "";
+    S.desc.hidden = !it.d; S.desc.textContent = it.d || "";
+    S.guar.hidden = !it.g; S.guar.querySelector("span").textContent = it.g || "";
+    S.price.dataset.p = it.p; S.price.textContent = fmt(it.p);
+    S.neto.textContent = "Sin impuestos nacionales: " + fmt2(Math.round((it.p / 1.21) * 100) / 100);
+    S.dice.textContent = `“${DICE[it.cat.id] || frases[Math.floor(Math.random() * frases.length)]}”`;
+    const lista = visibles(), k = lista.indexOf(i);
+    S.prev.disabled = k <= 0; S.next.disabled = k < 0 || k >= lista.length - 1;
+    S.pos.textContent = k >= 0 ? `${k + 1} de ${lista.length}` : "";
+    body.scrollTop = 0;
+    body.classList.remove("izq", "der"); void body.offsetWidth;
+    if (dir) body.classList.add(dir);
+    [S.stamp, S.dice, sheet.querySelector(".sheet-dice .cara"), sheet.querySelector(".sheet-mantel")].forEach(restart);
+    countUp(S.price);
+  };
+
+  const abrir = (i, btn) => {
+    origen = btn;
+    pintar(i);
+    bg.hidden = false; sheet.hidden = false;
+    document.body.classList.add("lock");
+    requestAnimationFrame(() => requestAnimationFrame(() => { bg.classList.add("on"); sheet.classList.add("on"); }));
+    if (!abierto) { try { history.pushState({ plato: 1 }, ""); } catch (e) {} }
+    abierto = true;
+    try { navigator.vibrate && navigator.vibrate(10); } catch (e) {}
+    setTimeout(() => $("#sheetX").focus({ preventScroll: true }), 60);
+  };
+
+  const cerrar = (desdeHistorial) => {
+    if (!abierto) return;
+    abierto = false;
+    sheet.classList.remove("on", "drag"); sheet.style.transform = "";
+    bg.classList.remove("on");
+    document.body.classList.remove("lock");
+    setTimeout(() => { if (!abierto) { sheet.hidden = true; bg.hidden = true; } }, reduce ? 0 : 420);
+    if (origen) origen.focus({ preventScroll: true });
+    if (!desdeHistorial && history.state && history.state.plato) { try { history.back(); } catch (e) {} }
+  };
+
+  const mover = (paso) => {
+    const lista = visibles(), k = lista.indexOf(actual) + paso;
+    if (k < 0 || k >= lista.length) return;
+    pintar(lista[k], paso > 0 ? "der" : "izq");
+  };
+
+  main.addEventListener("click", (e) => {
+    const b = e.target.closest(".row[data-i]");
+    if (b) abrir(Number(b.dataset.i), b);
+  });
+  $("#sheetX").addEventListener("click", () => cerrar());
+  bg.addEventListener("click", () => cerrar());
+  S.prev.addEventListener("click", () => mover(-1));
+  S.next.addEventListener("click", () => mover(1));
+  window.addEventListener("popstate", () => cerrar(true));
+  document.addEventListener("keydown", (e) => {
+    if (!abierto) return;
+    if (e.key === "Escape") cerrar();
+    else if (e.key === "ArrowRight") mover(1);
+    else if (e.key === "ArrowLeft") mover(-1);
+    else if (e.key === "Tab") { // foco atrapado dentro del modal
+      const f = [...sheet.querySelectorAll("button:not([disabled])")];
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  // gestos: deslizar hacia abajo para cerrar, a los costados para cambiar de plato
+  let t0 = null;
+  sheet.addEventListener("touchstart", (e) => {
+    const p = e.touches[0];
+    t0 = { x: p.clientX, y: p.clientY, t: Date.now(), desdeArriba: body.scrollTop <= 0 || e.target.closest("#grab"), modo: null };
+  }, { passive: true });
+  sheet.addEventListener("touchmove", (e) => {
+    if (!t0) return;
+    const p = e.touches[0], dx = p.clientX - t0.x, dy = p.clientY - t0.y;
+    if (!t0.modo) t0.modo = Math.abs(dy) > Math.abs(dx) ? "v" : "h";
+    if (t0.modo === "v" && t0.desdeArriba && dy > 0 && window.innerWidth < 720) {
+      sheet.classList.add("drag");
+      sheet.style.transform = `translateY(${dy}px)`;
+    }
+  }, { passive: true });
+  sheet.addEventListener("touchend", (e) => {
+    if (!t0) return;
+    const p = e.changedTouches[0], dx = p.clientX - t0.x, dy = p.clientY - t0.y;
+    const rapido = Date.now() - t0.t < 300;
+    sheet.classList.remove("drag");
+    if (t0.modo === "v" && sheet.style.transform && (dy > 120 || (rapido && dy > 50))) cerrar();
+    else {
+      sheet.style.transform = "";
+      if (t0.modo === "h" && Math.abs(dx) > 60) mover(dx < 0 ? 1 : -1);
+    }
+    t0 = null;
   });
 
   // ---------- abierto / cerrado (hora de Mendoza) ----------
