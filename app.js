@@ -1,12 +1,16 @@
-const aviso = document.getElementById("aviso");
-aviso.hidden = false;
-function sinCarta() {
-  aviso.textContent = "La carta no está disponible en este momento. Volvé a intentarlo en unos minutos.";
-}
 if (!window.cartaLista || window.CARTA_ERROR) sinCarta();
 else {
   document.addEventListener("carta:error", sinCarta, { once: true });
-  window.cartaLista(dibujar);
+  window.cartaLista((datos) => {
+    clearTimeout(limiteCarga);
+    try {
+      dibujar(datos);
+      document.documentElement.classList.remove("cargando", "sin-carta");
+    } catch (error) {
+      sinCarta();
+      throw error;
+    }
+  });
 }
 
 function dibujar({ carta, local, origen: fuente }) {
@@ -19,9 +23,10 @@ function dibujar({ carta, local, origen: fuente }) {
   // ---------- render de la carta ----------
   const main = $("#carta");
   const track = $("#catsTrack");
+  const aviso = $("#aviso");
+  aviso.hidden = carta.length > 0 && fuente === "api";
   if (!carta.length) aviso.textContent = "Por ahora no hay platos publicados.";
-  else if (fuente === "api") aviso.hidden = true;
-  else aviso.textContent = "Estás viendo una copia guardada. Confirmá precios y disponibilidad con el local.";
+  else if (fuente !== "api") aviso.textContent = "Estás viendo una copia guardada. Confirmá precios y disponibilidad con el local.";
   $("#q").disabled = !carta.length;
   let html = "";
 
@@ -113,6 +118,7 @@ function dibujar({ carta, local, origen: fuente }) {
   }, { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("section.cat, #info").forEach((s) => spy.observe(s));
   requestAnimationFrame(() => movePill(links[0]));
+  document.fonts?.addEventListener("loadingdone", () => movePill(track.querySelector("a.on") || links[0]));
   window.addEventListener("resize", () => movePill(track.querySelector("a.on") || links[0]));
 
   // ---------- progreso y volver arriba ----------

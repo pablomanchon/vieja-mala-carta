@@ -28,6 +28,37 @@ body{
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [hidden]{display:none!important}
 
+/* La carta completa aparece de una vez, con La casa al final. */
+html.cargando{overflow:hidden}
+.cargando body > :not(#carga){visibility:hidden}
+.sin-carta :is(#cats,.search-wrap,.horarios){display:none}
+#carga{
+  position:fixed;inset:0;z-index:100;display:grid;grid-template-rows:auto 1fr auto;
+  background:var(--papel);visibility:hidden;opacity:0;pointer-events:none;
+  transition:opacity .2s,visibility 0s .2s;
+}
+.cargando #carga{visibility:visible;opacity:1;pointer-events:auto;transition:none}
+html:not(.cargando) #carga .mantel{animation-play-state:paused}
+.carga-centro{align-self:center;display:grid;justify-items:center;text-align:center}
+.carga-retrato{
+  width:clamp(104px,min(48vw,40vh),210px);aspect-ratio:1;position:relative;
+  border-radius:50%;border:3px solid var(--tinta);overflow:hidden;
+  background:var(--amarillo);box-shadow:4px 5px 0 var(--tinta);
+}
+.carga-retrato img{position:absolute;bottom:-2%;left:4%;width:92%;height:auto}
+.carga-centro p{margin:26px 0 14px;font:italic bold clamp(22px,6.5vw,30px)/1.3 Georgia,serif}
+.carga-puntos{display:flex;gap:9px}
+.carga-puntos i{
+  width:13px;height:13px;border-radius:50%;border:2px solid var(--tinta);
+  background:var(--rosa);box-shadow:1px 2px 0 var(--tinta);
+}
+.carga-puntos i:nth-child(2){background:var(--amarillo);animation-delay:.14s}
+.carga-puntos i:nth-child(3){background:var(--turquesa);animation-delay:.28s}
+@media (prefers-reduced-motion:no-preference){
+  .cargando .carga-puntos i{animation-name:espera;animation-duration:1s;animation-iteration-count:infinite}
+  @keyframes espera{0%,50%,100%{transform:none}25%{transform:translateY(-7px)}}
+}
+
 /* ---------- hero / logo ---------- */
 .hero{
   position:relative;overflow:hidden;text-align:center;

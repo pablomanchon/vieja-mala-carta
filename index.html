@@ -11,14 +11,27 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vieja-mala-carta.vercel.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="abuela.svg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://comanda-chi-lime.vercel.app" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js", "cargando")</script>
+
+<div id="carga" role="status">
+  <div class="mantel" aria-hidden="true"></div>
+  <div class="carga-centro">
+    <div class="carga-retrato">
+      <img src="abuela.svg" alt="" width="200" height="210" fetchpriority="high">
+    </div>
+    <p>Ya te traigo la carta…</p>
+    <div class="carga-puntos" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="mantel" aria-hidden="true"></div>
+</div>
 
 <header class="hero" id="top">
   <div class="logo">
@@ -56,7 +69,7 @@
 </div>
 
 <main id="carta">
-  <p id="aviso" role="status" hidden>Cargando la carta…</p>
+  <p id="aviso" role="status" hidden>La carta no está disponible en este momento. <a href="">Volvé a intentar</a>.</p>
   <noscript><p class="noscript">Para ver la carta activá JavaScript, o mirala en <a href="https://menu.fu.do/viejamala/qr-menu">menu.fu.do/viejamala</a>.</p></noscript>
 </main>
 
@@ -68,7 +81,7 @@
 <section class="casa-info" id="info" aria-labelledby="info-t">
   <h2 id="info-t" class="sec-title"><span>La casa</span></h2>
 
-  <div class="card">
+  <div class="card horarios">
     <h3>Horarios</h3>
     <ul class="hours" id="hours">
       <li data-d="3"><span>Miércoles</span><span>desde las 20</span></li>
@@ -144,7 +157,16 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg>
 </button>
 
-<script src="carta-client.js" data-api="https://comanda-chi-lime.vercel.app" data-slug="vieja-mala" data-respaldo="menu.js"></script>
-<script src="app.js"></script>
+<script>
+  // También se puede reintentar si un script no llega a cargar.
+  function sinCarta() {
+    clearTimeout(limiteCarga);
+    document.getElementById("aviso").hidden = false;
+    document.documentElement.classList.replace("cargando", "sin-carta");
+  }
+  const limiteCarga = setTimeout(sinCarta, 12000);
+</script>
+<script defer src="carta-client.js" data-api="https://comanda-chi-lime.vercel.app" data-slug="vieja-mala" data-respaldo="menu.js"></script>
+<script defer src="app.js" onerror="sinCarta()"></script>
 </body>
 </html>
