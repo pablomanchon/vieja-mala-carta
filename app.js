@@ -1,13 +1,28 @@
-(() => {
+const aviso = document.getElementById("aviso");
+aviso.hidden = false;
+function sinCarta() {
+  aviso.textContent = "La carta no está disponible en este momento. Volvé a intentarlo en unos minutos.";
+}
+if (!window.cartaLista || window.CARTA_ERROR) sinCarta();
+else {
+  document.addEventListener("carta:error", sinCarta, { once: true });
+  window.cartaLista(dibujar);
+}
+
+function dibujar({ carta, local, origen: fuente }) {
   const $ = (s, el = document) => el.querySelector(s);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fmt = (n) => "$" + n.toLocaleString("es-AR");
+  const fmt = (n) => n == null ? "Consultar" : "$" + n.toLocaleString("es-AR");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
   // ---------- render de la carta ----------
   const main = $("#carta");
   const track = $("#catsTrack");
+  if (!carta.length) aviso.textContent = "Por ahora no hay platos publicados.";
+  else if (fuente === "api") aviso.hidden = true;
+  else aviso.textContent = "Estás viendo una copia guardada. Confirmá precios y disponibilidad con el local.";
+  $("#q").disabled = !carta.length;
   let html = "";
 
   // lista plana para el modal (anterior / siguiente)
@@ -19,19 +34,20 @@
     <li class="item${it.casa ? " casa" : ""}" style="--d:${i % 6}" data-q="${esc(norm(it.n + " " + (it.alias || "") + " " + (it.d || "") + " " + (it.g || "")))}">
       ${it.casa ? '<span class="stamp">De la casa</span>' : ""}
       <button class="row" type="button" data-i="${idx}" aria-haspopup="dialog">
-        <span class="tit"><span class="nom">${esc(it.n)}</span>${it.alias ? `<span class="alias">${esc(it.alias)}</span>` : ""}</span>
+        <span class="tit"><span class="nom">${esc(it.n)}</span>${it.alias ? `<span class="alias">${esc(it.alias)}</span>` : ""}
+          ${it.disponible === false ? '<span class="agotado">Agotado</span>' : ""}</span>
         <span class="dots"></span>
-        <span class="price" data-p="${it.p}">${fmt(it.p)}</span>
+        <span class="price" data-p="${it.p ?? ""}">${fmt(it.p)}</span>
         <span class="mas" aria-hidden="true">+</span>
       </button>
     </li>`;
   };
 
-  window.CARTA.forEach((cat) => {
+  carta.forEach((cat) => {
     catActual = cat; subActual = null;
-    track.insertAdjacentHTML("beforeend", `<a href="#${cat.id}">${esc(cat.nombre.replace(/ de la vieja/i, ""))}</a>`);
-    html += `<section class="cat" id="${cat.id}"><h2 class="sec-title"><span>${esc(cat.nombre)}</span></h2>`;
-    if (cat.items) html += `<ul class="items">${cat.items.map(itemHTML).join("")}</ul>`;
+    track.insertAdjacentHTML("beforeend", `<a href="#${esc(cat.id)}">${esc(cat.nombre.replace(/ de la vieja/i, ""))}</a>`);
+    html += `<section class="cat" id="${esc(cat.id)}"><h2 class="sec-title"><span>${esc(cat.nombre)}</span></h2>`;
+    if (cat.items?.length) html += `<ul class="items">${cat.items.map(itemHTML).join("")}</ul>`;
     (cat.sub || []).forEach((s) => {
       subActual = s.nombre;
       const list = `<ul class="items">${s.items.map(itemHTML).join("")}</ul>`;
@@ -51,6 +67,7 @@
     if (reduce || !target) return;
     const t0 = performance.now(), dur = 650;
     const tick = (t) => {
+      if (Number(el.dataset.p) !== target) return;
       const k = Math.min(1, Math.max(0, (t - t0) / dur));
       const v = Math.round((target * (1 - Math.pow(1 - k, 3))) / 100) * 100;
       el.textContent = fmt(k < 1 ? v : target);
@@ -187,9 +204,11 @@
   const S = {
     cat: $("#sheetCat"), stamp: $("#sheetStamp"), title: $("#sheetTitle"), alias: $("#sheetAlias"),
     desc: $("#sheetDesc"), guar: $("#sheetGuar"), price: $("#sheetPrice"), neto: $("#sheetNeto"),
+    foto: $("#sheetFoto"), agotado: $("#sheetAgotado"),
     dice: $("#sheetDice"), prev: $("#sheetPrev"), next: $("#sheetNext"), pos: $("#sheetPos"),
   };
   let actual = -1, origen = null, abierto = false;
+  S.foto.onerror = () => { S.foto.hidden = true; };
   const restart = (el) => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; };
   const visibles = () => TODOS.map((_, i) => i).filter((i) => {
     const b = main.querySelector(`.row[data-i="${i}"]`);
@@ -205,8 +224,12 @@
     S.alias.hidden = !it.alias; S.alias.textContent = it.alias || "";
     S.desc.hidden = !it.d; S.desc.textContent = it.d || "";
     S.guar.hidden = !it.g; S.guar.querySelector("span").textContent = it.g || "";
-    S.price.dataset.p = it.p; S.price.textContent = fmt(it.p);
-    S.neto.textContent = "Sin impuestos nacionales: " + fmt2(Math.round((it.p / 1.21) * 100) / 100);
+    S.agotado.hidden = it.disponible !== false;
+    S.foto.hidden = !it.imagen;
+    if (it.imagen) S.foto.src = it.imagen;
+    else S.foto.removeAttribute("src");
+    S.price.dataset.p = it.p ?? ""; S.price.textContent = fmt(it.p);
+    S.neto.textContent = it.p == null ? "" : "Sin impuestos nacionales: " + fmt2(Math.round((it.p / 1.21) * 100) / 100);
     S.dice.textContent = `“${DICE[it.cat.id] || frases[Math.floor(Math.random() * frases.length)]}”`;
     const lista = visibles(), k = lista.indexOf(i);
     S.prev.disabled = k <= 0; S.next.disabled = k < 0 || k >= lista.length - 1;
@@ -297,16 +320,47 @@
     t0 = null;
   });
 
+  // ---------- datos del local ----------
+  if (local) {
+    const direccion = [local.direccion, local.localidad].filter(Boolean).join(", ");
+    const enlace = (selector, url) => {
+      const a = $(selector);
+      a.hidden = !url;
+      if (url) a.href = url;
+      else a.removeAttribute("href");
+    };
+    if (direccion !== $("#direccion").textContent) {
+      $("#direccion").textContent = direccion;
+      enlace("#mapa", direccion && "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(direccion));
+    }
+    enlace(".wa", local.whatsapp && "https://api.whatsapp.com/send?phone=" + encodeURIComponent(local.whatsapp));
+    const tel = local.telefono || (local.whatsapp && "+" + local.whatsapp);
+    enlace("#llamar", tel && "tel:" + tel.replace(/[^+\d]/g, ""));
+    enlace("#instagram", local.instagram && "https://www.instagram.com/" + encodeURIComponent(local.instagram) + "/");
+    if (local.nota) $(".foot-note").textContent = local.nota;
+  }
+
   // ---------- abierto / cerrado (hora de Mendoza) ----------
-  const SCHEDULE = { 0: [[12 * 60, 16 * 60]], 3: [[20 * 60, 24 * 60 + 30]], 4: [[20 * 60, 24 * 60 + 30]], 5: [[20 * 60, 25 * 60 + 30]], 6: [[20 * 60, 25 * 60 + 30]] };
+  const dias = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
+  const horarios = local ? local.horarios : {
+    dom: [{ abre: "12:00", cierra: "16:00" }],
+    mie: [{ abre: "20:00", cierra: "00:30" }], jue: [{ abre: "20:00", cierra: "00:30" }],
+    vie: [{ abre: "20:00", cierra: "01:30" }], sab: [{ abre: "20:00", cierra: "01:30" }],
+  };
+  const turnos = (dia) => horarios[dias[dia]] || [];
+  document.querySelectorAll("#hours li").forEach((fila) => {
+    const lista = turnos(fila.dataset.d);
+    fila.classList.toggle("closed", !lista.length);
+    fila.lastElementChild.textContent = lista.map(t => t.abre + " a " + t.cierra).join("\n") || "cerrado";
+  });
   try {
     const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Mendoza", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
     const get = (t) => parts.find((p) => p.type === t).value;
     const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
-    const mins = Number(get("hour")) * 60 + Number(get("minute"));
+    const hora = get("hour") + ":" + get("minute");
     const prev = (day + 6) % 7;
-    const open = (SCHEDULE[day] || []).some(([a, b]) => mins >= a && mins < b) ||
-      (SCHEDULE[prev] || []).some(([, b]) => b > 1440 && mins < b - 1440);
+    const open = turnos(day).some(({ abre, cierra }) => hora >= abre && (cierra <= abre || hora < cierra)) ||
+      turnos(prev).some(({ abre, cierra }) => cierra <= abre && hora < cierra);
     const row = document.querySelector(`#hours li[data-d="${day}"]`);
     if (row) row.classList.add("today");
     const s = $("#status");
@@ -316,4 +370,4 @@
   } catch (e) {}
 
   if (!reduce) $(".hero").classList.add("temblor");
-})();
+}

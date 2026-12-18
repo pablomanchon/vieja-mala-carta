@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vieja-mala-carta.vercel.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://comanda-chi-lime.vercel.app" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Kaushan+Script&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -50,11 +51,12 @@
 <div class="search-wrap">
   <label class="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
-    <input id="q" type="search" placeholder="¿Qué se te antoja?" autocomplete="off" aria-label="Buscar en la carta">
+    <input id="q" type="search" placeholder="¿Qué se te antoja?" autocomplete="off" aria-label="Buscar en la carta" disabled>
   </label>
 </div>
 
 <main id="carta">
+  <p id="aviso" role="status" hidden>Cargando la carta…</p>
   <noscript><p class="noscript">Para ver la carta activá JavaScript, o mirala en <a href="https://menu.fu.do/viejamala/qr-menu">menu.fu.do/viejamala</a>.</p></noscript>
 </main>
 
@@ -81,12 +83,12 @@
 
   <div class="card">
     <h3>Dónde y cómo</h3>
-    <p>Hipólito Yrigoyen 210, Gutiérrez, Maipú</p>
+    <p id="direccion">Hipólito Yrigoyen 210, Gutiérrez, Maipú</p>
     <div class="actions">
       <a class="btn wa" href="https://api.whatsapp.com/send?phone=5492615868632" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn" href="tel:+5492615868632">Llamar</a>
-      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Vieja%20Mala&query_place_id=ChIJpXh0fwANfpYRIQKoB-c6ZLc" target="_blank" rel="noopener">Cómo llegar</a>
-      <a class="btn ghost" href="https://www.instagram.com/viejamalamza/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn" id="llamar" href="tel:+5492615868632">Llamar</a>
+      <a class="btn ghost" id="mapa" href="https://www.google.com/maps/search/?api=1&query=Vieja%20Mala&query_place_id=ChIJpXh0fwANfpYRIQKoB-c6ZLc" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn ghost" id="instagram" href="https://www.instagram.com/viejamalamza/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </section>
@@ -118,6 +120,8 @@
     <h2 class="sheet-title" id="sheetTitle"></h2>
     <p class="sheet-alias" id="sheetAlias" hidden></p>
     <div class="sheet-mantel" aria-hidden="true"></div>
+    <img id="sheetFoto" alt="" hidden>
+    <p class="agotado" id="sheetAgotado" hidden>Agotado</p>
     <p class="sheet-desc" id="sheetDesc" hidden></p>
     <div class="sheet-guar" id="sheetGuar" hidden><b>Guarnición a elección</b><span></span></div>
     <div class="sheet-price">
@@ -140,7 +144,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14 L12 8 L18 14"/></svg>
 </button>
 
-<script src="menu.js"></script>
+<script src="carta-client.js" data-api="https://comanda-chi-lime.vercel.app" data-slug="vieja-mala" data-respaldo="menu.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
