@@ -1,10 +1,10 @@
-// Carta de Vieja Mala. Precios tomados de su carta en Fudo (menu.fu.do/viejamala) el 15/12/2026.
+// Respaldo de Vieja Mala. Precios de Comanda, versión 108 (2026-12-18).
 // d: detalle (de Fudo), g: guarnición. casa: true marca los platos con el sello "De la casa".
 window.CARTA = [
   {
     id: "picotear", nombre: "Para picotear", frase: "“Picá algo, que te veo flaco.”",
     items: [
-      { n: "Empanadita de la vieja", p: 3000, d: "De carne (la vieja sugiere abrir la empanada y cucharear con salsita fresca). De jamón y queso." },
+      { n: "Empanadita de la vieja", p: 2500, d: "De carne (la vieja sugiere abrir la empanada y cucharear con salsita fresca). De jamón y queso." },
       { n: "Tortillas eran las de antes", p: 14500, d: "Papas doradas a fuego lento y huevos de campo. Sale con queso, chimi y cherry confitado. (Si te gusta seca como suela de zapato, avisale a mi nieto)." },
       { n: "Provoleta parlanchina", p: 16000, d: "Provoleta crocante a la plancha con tomates confitados y un chorrito del famoso aceto balsámico dulce “lágrimas de cocodrilo”." },
       { n: "Tablita vieja hipócrita", p: 28900, d: "Para compartir: queso cáscara colorada, pedacitos de reggianito, roquefort, jamón crudo, salamín, mortadela, frutos secos, aceitunas, berenjenas en escabeche y chutney." },
